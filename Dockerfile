@@ -12,7 +12,7 @@ COPY resources resources
 COPY public public
 RUN npm run build
 
-FROM dunglas/frankenphp:1.13.6-php8.4.28-alpine
+FROM dunglas/frankenphp:1.14.2-php8.4.29-alpine
 RUN install-php-extensions opcache
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
