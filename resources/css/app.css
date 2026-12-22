@@ -1,8 +1,194 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
 
-[x-cloak] 
-{
-    display: none; 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #1f0f05;
+    --color-night: #120c09;
+    --color-night-raised: #211712;
+    --color-paper: #fff8f0;
+}
+
+@layer base {
+    body {
+        background: radial-gradient(
+                120% 60% at 50% 0%,
+                rgb(251 146 60 / 0.22),
+                transparent
+            )
+            fixed var(--color-paper);
+    }
+
+    .dark body {
+        background: radial-gradient(
+                120% 60% at 50% 0%,
+                rgb(234 88 12 / 0.2),
+                transparent
+            )
+            fixed var(--color-night);
+    }
+
+    button:not(:disabled),
+    summary {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-sky-500);
+        outline-offset: 3px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Raised, softly glowing surfaces. A tone only has to set the colours. */
+    .raised {
+        --edge-size: 4px;
+        --glow-size: 0 10px 22px -10px;
+        color: var(--on);
+        background: linear-gradient(var(--top), var(--bottom));
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / var(--shine, 0.4)),
+            0 0 0 1px var(--rim, transparent),
+            0 var(--edge-size) 0 var(--edge),
+            var(--glow-size) var(--glow);
+        transition:
+            transform 90ms ease-out,
+            box-shadow 90ms ease-out,
+            filter 150ms ease-out;
+    }
+
+    button.raised:hover:not(:disabled) {
+        filter: brightness(1.05);
+    }
+
+    button.raised:active:not(:disabled) {
+        transform: translateY(calc(var(--edge-size) - 1px));
+        box-shadow:
+            inset 0 2px 5px rgb(0 0 0 / 0.18),
+            0 1px 0 var(--edge),
+            0 4px 12px -6px var(--glow);
+    }
+
+    button.raised:disabled {
+        opacity: 0.4;
+    }
+
+    .tone-orange {
+        --on: var(--color-ink);
+        --top: #fdac5c;
+        --bottom: #f97b1c;
+        --edge: #b4490a;
+        --glow: rgb(249 115 22 / 0.55);
+    }
+
+    .tone-amber {
+        --on: var(--color-ink);
+        --top: #fde27a;
+        --bottom: #fbbf24;
+        --edge: #b17a08;
+        --glow: rgb(251 191 36 / 0.6);
+    }
+
+    .tone-red {
+        --on: #fff;
+        --top: #d92d2d;
+        --bottom: #b91c1c;
+        --edge: #7a1010;
+        --glow: rgb(220 38 38 / 0.5);
+        --shine: 0.25;
+    }
+
+    .tone-plain {
+        --on: var(--color-ink);
+        --top: #fffdfb;
+        --bottom: #f1dfcf;
+        --edge: #c9ad95;
+        --glow: rgb(120 70 30 / 0.2);
+        --shine: 1;
+        --rim: rgb(120 70 30 / 0.2);
+    }
+
+    .dark .tone-plain {
+        --on: #f7ebe2;
+        --top: #3a2b23;
+        --bottom: #2a1e18;
+        --edge: #0c0705;
+        --glow: rgb(0 0 0 / 0.6);
+        --shine: 0.12;
+        --rim: transparent;
+    }
+
+    /* The current player's clock is the one thing that really glows. */
+    .face {
+        --edge-size: 8px;
+        --glow-size: 0 8px 36px -4px;
+        container-type: size;
+    }
+
+    .dark .face {
+        --glow-size: 0 0 64px 0;
+    }
+
+    .face-time {
+        font-size: min(30cqi, 50cqb);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .face-time[data-long='true'] {
+        font-size: min(21cqi, 50cqb);
+    }
+
+    .panel {
+        border-radius: 1.5rem;
+        padding: 1.25rem;
+        background: rgb(255 255 255 / 0.75);
+        border: 1px solid rgb(120 70 30 / 0.14);
+    }
+
+    .dark .panel {
+        background: rgb(33 23 18 / 0.8);
+        border-color: rgb(255 255 255 / 0.08);
+    }
+
+    /* Fades the page out behind the Start button. */
+    .start-bar {
+        background: linear-gradient(transparent, var(--color-paper) 35%);
+    }
+
+    .dark .start-bar {
+        background: linear-gradient(transparent, var(--color-night) 35%);
+    }
+
+    .field {
+        border-radius: 0.75rem;
+        background: #fff;
+        border: 1px solid #a58d7b;
+        color: var(--color-ink);
+    }
+
+    .dark .field {
+        background: var(--color-night);
+        border-color: #7d6657;
+        color: #f7ebe2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    button.raised:active:not(:disabled) {
+        transform: none;
+    }
 }

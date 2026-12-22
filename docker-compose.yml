@@ -1,0 +1,22 @@
+services:
+  app:
+    container_name: clock-app
+    build: .
+    image: clock:latest
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://clock.michaeljmeadows.com
+      LOG_CHANNEL: stderr
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - web
+    restart: unless-stopped
+
+networks:
+  web:
+    external: true

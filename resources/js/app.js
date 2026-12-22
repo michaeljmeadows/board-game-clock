@@ -1,7 +1,7 @@
-import Alpine from 'alpinejs'
+import Alpine from 'alpinejs';
+import clock from './clock';
 
-import './bootstrap';
- 
-window.Alpine = Alpine
- 
-Alpine.start()
+window.Alpine = Alpine;
+
+Alpine.data('clock', clock);
+Alpine.start();
