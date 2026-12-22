@@ -14,7 +14,7 @@
                     'tone-red': stateOf(game.active) === 'lost',
                     'tone-plain': stateOf(game.active) === 'paused',
                 }"
-                class="raised face h-[42svh] min-h-52 w-full touch-manipulation rounded-[2rem] select-none md:portrait:h-[54svh] landscape:h-auto landscape:min-h-0 landscape:flex-1"
+                class="raised face h-[42svh] min-h-52 w-full rounded-[2rem] select-none md:portrait:h-[54svh] landscape:h-auto landscape:min-h-0 landscape:flex-1"
             >
                 <span
                     class="flex h-full flex-col items-center justify-center gap-[4cqb] px-4 py-3"
@@ -75,7 +75,7 @@
                         type="button"
                         @click="activate(index)"
                         :disabled="index === game.active || player.lost || isPaused"
-                        class="min-h-14 min-w-0 flex-1 touch-manipulation rounded-xl py-2 pl-3 text-left"
+                        class="min-h-14 min-w-0 flex-1 rounded-xl py-2 pl-3 text-left"
                     >
                         <span
                             x-text="player.name"
