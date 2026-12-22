@@ -32,6 +32,7 @@
             sizes="16x16"
             href="/favicon-16x16.png"
         />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="manifest" href="/site.webmanifest" />
 
         {{-- Set before the first paint, so light mode never flashes dark. --}}
