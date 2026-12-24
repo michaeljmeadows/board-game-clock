@@ -1,18 +1,28 @@
 let wanted = false;
 let lock = null;
 
-async function update() {
-    if (!wanted) {
-        const held = lock;
-        lock = null;
-        await held?.release().catch(() => {});
-        return;
-    }
+async function releaseLock() {
+    const held = lock;
+    lock = null;
+    await held?.release().catch(() => {});
+}
 
-    if (lock || !navigator.wakeLock || document.visibilityState !== 'visible') {
-        return;
-    }
+function canRequest() {
+    return (
+        !lock && !!navigator.wakeLock && document.visibilityState === 'visible'
+    );
+}
 
+function holdLock(request) {
+    lock = request;
+    request.addEventListener('release', () => {
+        if (lock === request) {
+            lock = null;
+        }
+    });
+}
+
+async function requestLock() {
     try {
         const request = await navigator.wakeLock.request('screen');
 
@@ -22,14 +32,20 @@ async function update() {
             return;
         }
 
-        lock = request;
-        request.addEventListener('release', () => {
-            if (lock === request) {
-                lock = null;
-            }
-        });
+        holdLock(request);
     } catch {
         // Refused, for example by low power mode.
+    }
+}
+
+async function update() {
+    if (!wanted) {
+        await releaseLock();
+        return;
+    }
+
+    if (canRequest()) {
+        await requestLock();
     }
 }
 
